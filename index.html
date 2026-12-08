@@ -40,8 +40,11 @@ h1 span,.g{color:hsl(var(--primary))}
 .btns{display:flex;flex-wrap:wrap;gap:12px;font-weight:700}
 .btns a{flex:1 1 0;min-width:150px;text-align:center;padding:12px 24px;font-size:.875rem;border-radius:2px;transition:all .2s;white-space:nowrap}
 @media(min-width:768px){.btns a{padding:16px 32px}}
-.b1,.b2{background:#fff;color:hsl(var(--primary-fg))}
-.b1:hover,.b2:hover{filter:brightness(.9)}
+.b1,.b2{border:1px solid transparent}
+.b1{background:hsl(var(--primary));color:hsl(var(--primary-fg))}
+.b2{border-color:#fff;color:#fff}
+.b1:hover{filter:brightness(.9)}
+.b2:hover{background:hsl(0 0% 100%/.1)}
 .btns a:active{transform:scale(.97)}
 .trust{color:hsl(var(--muted-fg)/.6);font-size:.75rem;font-weight:300;margin-top:16px}
 section.s{position:relative;z-index:2;padding:clamp(64px,9vw,120px) 24px;max-width:1200px;margin:auto;display:grid;gap:24px;border-top:1px solid hsl(var(--primary))}
@@ -66,14 +69,12 @@ section.s{position:relative;z-index:2;padding:clamp(64px,9vw,120px) 24px;max-wid
 .social svg{width:22px;height:22px;fill:currentColor}
 #about>div,#contact>div{padding-bottom:20px;border-bottom:1px solid hsl(var(--primary))}
 .cta-nav span{font-size:.7rem;font-weight:500}
-.cta-nav svg{display:block;width:28px;height:28px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));transform-origin:50% 60%;animation:wa-ring 3.2s ease-in-out infinite}
-.cta-nav:hover svg{animation:none;transform:scale(1.12)}
-.cta-nav{animation:wa-pulse 2.2s infinite}
-.wa-shine{animation:wa-shine 3.2s ease-in-out infinite;transform:skewX(-20deg)}
+.cta-nav svg{display:block;width:28px;height:28px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));transform-origin:50% 60%}
+@media(hover:hover){.cta-nav:hover svg{animation:wa-ring 1.6s ease-in-out infinite}.cta-nav:hover .wa-shine{animation:wa-shine 1.6s ease-in-out infinite}}
+.wa-shine{transform:translateX(-12px) skewX(-20deg)}
 @keyframes wa-ring{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-14deg)}65%{transform:rotate(14deg)}70%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}80%{transform:rotate(-4deg)}85%{transform:rotate(0)}}
 @keyframes wa-shine{0%,50%{transform:translateX(-4px) skewX(-20deg)}85%,100%{transform:translateX(34px) skewX(-20deg)}}
-@keyframes wa-pulse{0%{box-shadow:0 0 0 0 hsl(var(--primary)/.55)}70%{box-shadow:0 0 0 12px hsl(var(--primary)/0)}100%{box-shadow:0 0 0 0 hsl(var(--primary)/0)}}
-@media(prefers-reduced-motion:reduce){.cta-nav,.cta-nav svg,.wa-shine{animation:none}}
+@media(prefers-reduced-motion:reduce){.cta-nav:hover svg,.cta-nav:hover .wa-shine{animation:none}}
 footer{position:relative;z-index:2;padding:32px 24px;text-align:center;color:hsl(var(--muted-fg)/.6);font-size:.75rem;font-weight:300}
 .grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(hsl(var(--primary)/.06) 1px,transparent 1px),linear-gradient(90deg,hsl(var(--primary)/.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 35%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 70% 35%,#000,transparent 75%)}
 .glow{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(circle,hsl(var(--primary)/.22),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
@@ -101,7 +102,7 @@ footer{position:relative;z-index:2;padding:32px 24px;text-align:center;color:hsl
 <a href="#education">Education</a>
 <a href="#contact">Contact</a>
 </div>
-<a class="cta-nav" href="https://wa.me/+971583043471?text=Hi%20Melancholo%2C%20I%20need%20IT%20support." target="_blank" rel="noopener" aria-label="Live Chat" title="Live Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dff88"/><stop offset=".5" stop-color="#14e62f"/><stop offset="1" stop-color="#058f1a"/></linearGradient><clipPath id="lcc"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></clipPath></defs><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="url(#lcg)"/><g clip-path="url(#lcc)"><rect class="wa-shine" x="-8" y="-2" width="5" height="28" fill="#fff" opacity=".75"/></g></svg><span>Live Chat</span></a>
+<a class="cta-nav" href="https://wa.me/971583043471?text=Hi%20Melancholo%2C%20I%20need%20IT%20support." target="_blank" rel="noopener" aria-label="Live Chat" title="Live Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dff88"/><stop offset=".5" stop-color="#14e62f"/><stop offset="1" stop-color="#058f1a"/></linearGradient><clipPath id="lcc"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></clipPath></defs><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="url(#lcg)"/><g clip-path="url(#lcc)"><rect class="wa-shine" x="-8" y="-2" width="5" height="28" fill="#fff" opacity=".75"/></g></svg><span>Live Chat</span></a>
 </nav>
 
 <header class="hero" id="top">
@@ -112,7 +113,7 @@ footer{position:relative;z-index:2;padding:32px 24px;text-align:center;color:hsl
 <p class="desc a" style="animation-delay:.55s">Experienced IT Technician skilled in hardware/software troubleshooting, CCTV installation, LAN configuration, and providing on-site or remote support. Known for attention to detail and effective problem-solving in residential and commercial settings.</p>
 <div class="btns a" style="animation-delay:.7s">
 <a class="b1" href="#contact">Contact Me</a>
-<a class="b2" href="#experience">My Experience</a>
+<a class="b2" href="#experience">View Experience</a>
 <a class="b2" href="assets/Melancholo-Sevilla-CV.pdf" target="_blank" rel="noopener" download>Download CV</a>
 </div>
 <p class="trust a" style="animation-delay:.85s">Deira, Dubai &middot; IT and technical support experience since 2013.</p>
@@ -140,14 +141,13 @@ footer{position:relative;z-index:2;padding:32px 24px;text-align:center;color:hsl
 <section class="s rv" id="skills">
 <h2>Core Skills</h2>
 <div class="skill-list">
-<div class="skill">Windows 10 / Windows 11 / Windows Server</div>
-<div class="skill">Operating System Installation &amp; Configuration</div>
+<div class="skill">Windows 10/11/Server Installation &amp; Troubleshooting</div>
+<div class="skill">LAN/Network Configuration</div>
 <div class="skill">Hardware &amp; Software Troubleshooting</div>
-<div class="skill">LAN / Network Configuration</div>
 <div class="skill">PC &amp; Peripheral Repair</div>
-<div class="skill">CCTV / IP Camera / NVR / DVR Installation</div>
-<div class="skill">Remote &amp; On-Site IT Support</div>
+<div class="skill">Remote &amp; On-Site Support</div>
 <div class="skill">Software Installation &amp; Updates</div>
+<div class="skill">CCTV Installation &amp; Maintenance</div>
 </div>
 </section>
 
@@ -158,9 +158,9 @@ footer{position:relative;z-index:2;padding:32px 24px;text-align:center;color:hsl
 <small>SEP 2026 – NOV 2026</small>
 <b>Freelance CCTV / ELV Technician, Al Salami Trading, Dubai, UAE</b>
 <ul>
-<li>Assisted with the installation of Hanwha IP cameras at Kempinski Hotel.</li>
-<li>Assisted with CCTV installation and cabling as part of the project team.</li>
-<li>Assisted with IDF setup.</li>
+<li>Installed Hanwha IP Cameras at Kempinski Hotel</li>
+<li>Performed CCTV installation and cabling as part of the project team.</li>
+<li>Participated in IDF Setup</li>
 </ul>
 </div>
 <div class="row">
@@ -222,7 +222,7 @@ footer{position:relative;z-index:2;padding:32px 24px;text-align:center;color:hsl
 <div class="social">
 <a href="https://www.facebook.com/CholoBSevilla" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
 <a href="https://m.me/CholoBSevilla" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 24 24"><path d="M12 0C5.24 0 0 4.952 0 11.64c0 3.5 1.44 6.52 3.78 8.6.2.18.32.43.33.7l.07 2.14c.02.68.72 1.12 1.34.85l2.39-1.05c.2-.09.42-.1.63-.05 1.1.3 2.27.46 3.46.46 6.76 0 12-4.95 12-11.64C24 4.95 18.76 0 12 0zm7.2 8.96l-3.52 5.58c-.56.89-1.76 1.11-2.6.48l-2.8-2.1a.72.72 0 00-.87 0l-3.78 2.87c-.5.38-1.16-.22-.82-.75l3.52-5.58c.56-.89 1.76-1.11 2.6-.48l2.8 2.1c.26.2.61.2.87 0l3.78-2.87c.5-.38 1.16.22.82.75z"/></svg></a>
-<a href="https://wa.me/+971583043471" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a href="https://wa.me/971583043471" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mhelsevilla29@gmail.com" target="_blank" rel="noopener" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg></a>
 </div>
 <p style="margin-top:24px">Al Muraqqabat, Deira, Dubai, UAE</p>
